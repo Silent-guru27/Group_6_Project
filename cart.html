@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cart | Campus Cafeteria</title>
+  <meta name="description" content="Your Campus Cafeteria cart: check your items and the total, then place your order.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header and menu: the same on every page -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Campus Cafeteria</a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Pages</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="cart.html" class="current" aria-current="page">Cart <span class="cart-count" id="cart-count">0</span></a>
+        <a href="orders.html">My Orders</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container section">
+    <h1>Your cart</h1>
+
+    <!-- Shown when the cart has nothing in it -->
+    <div class="empty" id="cart-empty" hidden>
+      <p>Your cart is empty.</p>
+      <a class="button" href="menu.html">Go to the menu</a>
+    </div>
+
+    <!-- Shown when the cart has items -->
+    <div class="cart-layout" id="cart-content" hidden>
+      <section aria-labelledby="items-title">
+        <h2 id="items-title">Items</h2>
+        <ul class="cart-list" id="cart-list"></ul>
+        <p class="cart-total-row">
+          <span>Total</span>
+          <span class="price" id="cart-total">KSh 0</span>
+        </p>
+        <button class="link-button" id="clear-cart" type="button">Empty the cart</button>
+      </section>
+
+      <!-- The form is checked by js/cart.js before the order is accepted -->
+      <section class="panel" aria-labelledby="form-title">
+        <h2 id="form-title">Place your order</h2>
+        <form id="order-form" novalidate>
+          <div class="field">
+            <label for="customer-name">Your name</label>
+            <input class="input" id="customer-name" name="name" type="text" autocomplete="name" aria-describedby="customer-name-error">
+            <p class="error" id="customer-name-error" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label for="customer-phone">Phone number</label>
+            <input class="input" id="customer-phone" name="phone" type="tel" autocomplete="tel" placeholder="0712345678" aria-describedby="customer-phone-error">
+            <p class="error" id="customer-phone-error" aria-live="polite"></p>
+          </div>
+          <button class="button button-large button-full" type="submit">Place order</button>
+        </form>
+      </section>
+    </div>
+
+    <!-- Shown after the order has been placed -->
+    <section class="panel confirmation" id="order-confirmation" tabindex="-1" hidden>
+      <h2>Order placed</h2>
+      <p>Thank you, <strong id="confirm-name"></strong>. Your order has been received.</p>
+      <dl class="summary">
+        <div><dt>Order number</dt><dd id="confirm-reference"></dd></div>
+        <div><dt>Total to pay</dt><dd id="confirm-total"></dd></div>
+        <div><dt>Phone number</dt><dd id="confirm-phone"></dd></div>
+      </dl>
+      <div class="hero-actions">
+        <a class="button" href="orders.html">See my orders</a>
+        <a class="button button-outline" href="menu.html">Back to the menu</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer: the same on every page -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>Campus Cafeteria - ICB 3215 Web Application Technologies, Group 6</p>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>

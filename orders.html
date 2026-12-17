@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Orders | Campus Cafeteria</title>
+  <meta name="description" content="The orders you have placed at the Campus Cafeteria from this browser.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header and menu: the same on every page -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Campus Cafeteria</a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Pages</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="cart.html">Cart <span class="cart-count" id="cart-count">0</span></a>
+        <a href="orders.html" class="current" aria-current="page">My Orders</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container section">
+    <h1>My orders</h1>
+    <p class="lead">Orders placed from this browser, newest first.</p>
+
+    <div class="empty" id="orders-empty" hidden>
+      <p>You have not placed an order yet.</p>
+      <a class="button" href="menu.html">Go to the menu</a>
+    </div>
+
+    <!-- The orders are read from localStorage by js/orders.js -->
+    <div class="orders-list" id="orders-list"></div>
+
+    <button class="link-button" id="clear-orders" type="button" hidden>Clear my order history</button>
+  </main>
+
+  <!-- Footer: the same on every page -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>Campus Cafeteria - ICB 3215 Web Application Technologies, Group 6</p>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/orders.js"></script>
+</body>
+</html>
