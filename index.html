@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home | Campus Cafeteria</title>
+  <meta name="description" content="Order your food from the Campus Cafeteria: browse the menu, fill your cart and place your order.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header and menu: the same on every page -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Campus Cafeteria</a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Pages</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <a href="index.html" class="current" aria-current="page">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="cart.html">Cart <span class="cart-count" id="cart-count">0</span></a>
+        <a href="orders.html">My Orders</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <p class="eyebrow">Order ahead, skip the queue</p>
+          <h1>Hot meals, ready when you walk in.</h1>
+          <p class="lead">Browse today's menu, add what you want to your cart and send your order with your name and phone number.</p>
+          <div class="hero-actions">
+            <a class="button button-large" href="menu.html">See the menu</a>
+            <a class="button button-outline button-large" href="cart.html">View your cart</a>
+          </div>
+        </div>
+
+        <!-- The popular items are loaded from data/menu.json by js/home.js -->
+        <aside class="board" aria-labelledby="popular-title">
+          <h2 id="popular-title">Popular today</h2>
+          <ul class="popular-list" id="popular-list">
+            <li>Loading the menu...</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section class="container section">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li>
+          <span class="step-number">1</span>
+          <h3>Browse the menu</h3>
+          <p>Search for a meal or filter by breakfast, main meals, snacks and drinks.</p>
+        </li>
+        <li>
+          <span class="step-number">2</span>
+          <h3>Fill your cart</h3>
+          <p>Add items, change the quantities and see the total price as you go.</p>
+        </li>
+        <li>
+          <span class="step-number">3</span>
+          <h3>Place your order</h3>
+          <p>Give your name and phone number, and keep your order number for pick-up.</p>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <!-- Footer: the same on every page -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>Campus Cafeteria </p>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu | Campus Cafeteria</title>
+  <meta name="description" content="The Campus Cafeteria menu: breakfast, main meals, snacks and drinks with prices.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header and menu: the same on every page -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">Campus Cafeteria</a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Pages</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="menu.html" class="current" aria-current="page">Menu</a>
+        <a href="cart.html">Cart <span class="cart-count" id="cart-count">0</span></a>
+        <a href="orders.html">My Orders</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container section">
+    <h1>Menu</h1>
+    <p class="lead">Pick what you would like and add it to your cart.</p>
+
+    <!-- Search box and category buttons -->
+    <div class="filters">
+      <label class="search-label" for="search">Search the menu</label>
+      <input class="input" id="search" type="search" placeholder="For example: chapati" autocomplete="off">
+      <div class="chips" id="categories" role="group" aria-label="Filter by category"></div>
+    </div>
+
+    <p class="status" id="menu-status" aria-live="polite">Loading the menu...</p>
+
+    <!-- The cards are built from data/menu.json by js/menu.js -->
+    <div class="menu-grid" id="menu-grid"></div>
+  </main>
+
+  <!-- Footer: the same on every page -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>Campus Cafeteria - ICB 3215 Web Application Technologies, Group 6</p>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/menu.js"></script>
+</body>
+</html>
